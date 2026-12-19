@@ -1,126 +1,36 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MUSAB STORE</title>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
-
-header{
-  background:#111;
-  color:white;
-  text-align:center;
-  padding:22px;
-}
-
-nav{
-  background:#222;
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-nav button{
-  background:transparent;
-  color:white;
-  border:0;
-  padding:15px;
-  font-size:15px;
-  cursor:pointer;
-}
-
-nav button:hover{background:#e91e63}
-
-section{
-  padding:55px 15px;
-  text-align:center;
-  min-height:230px;
-  scroll-margin-top:60px;
-}
-
-.hero{
-  background:linear-gradient(120deg,#222,#e91e63);
-  color:white;
-  padding:90px 15px;
-}
-
-.action{
-  background:#e91e63;
-  color:white;
-  border:0;
-  padding:12px 20px;
-  border-radius:6px;
-  margin:5px;
-  cursor:pointer;
-}
-
-.action:hover{background:#c2185b}
-
-.products{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:18px;
-}
-
-.product{
-  background:white;
-  width:230px;
-  padding:15px;
-  border-radius:10px;
-  box-shadow:0 2px 8px #ccc;
-}
-
-.product img{
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  border-radius:8px;
-}
-
-.price{
-  color:#e91e63;
-  font-size:20px;
-  font-weight:bold;
-}
-
-#about,#cart{background:white}
-#services,#contact{background:#e8e8e8}
-
-input{
-  padding:12px;
-  margin:8px;
-  width:90%;
-  max-width:350px;
-  border:1px solid #aaa;
-  border-radius:5px;
-}
-
-footer{
-  background:#111;
-  color:white;
-  text-align:center;
-  padding:22px;
-}
-
-.cart-item{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:12px;
-}
-
+header{background:#111;color:white;padding:18px;text-align:center}
+header h1{margin:0;color:#ff4f9a}
+nav{background:#222;padding:12px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
+nav a:hover{color:#ff4f9a}
+.hero{background:linear-gradient(120deg,#ff4f9a,#8e44ad);color:white;text-align:center;padding:45px 15px}
+.hero h2{font-size:30px;margin:0 0 10px}
+.container{max-width:1000px;margin:auto;padding:18px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #ddd;padding-bottom:15px}
+.card img{width:100%;height:220px;object-fit:cover}
+.card h3,.card p{padding:0 12px}
+.price{color:#e91e63;font-weight:bold;font-size:20px}
+button{border:0;background:#e91e63;color:white;padding:11px 16px;border-radius:7px;cursor:pointer;margin:5px}
+button:hover{opacity:.85}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+textarea{min-height:75px}
+.panel{background:white;padding:18px;border-radius:12px;margin:18px 0;box-shadow:0 2px 10px #ddd}
+.hidden{display:none}
+footer{text-align:center;background:#111;color:white;padding:20px;margin-top:30px}
+#cartItems p{border-bottom:1px solid #ddd;padding:8px}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -129,247 +39,291 @@ footer{
 </header>
 
 <nav>
-<button onclick="goTo('home')">Home</button>
-<button onclick="goTo('services')">Services</button>
-<button onclick="goTo('products')">Products</button>
-<button onclick="goTo('about')">About</button>
-<button onclick="goTo('contact')">Contact</button>
-<button onclick="goTo('cart')">
-Cart 🛒 (<span id="cartCount">0</span>)
-</button>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+<a href="#admin">Admin</a>
 </nav>
 
-<section id="home" class="hero">
-<h1>Welcome to MUSAB STORE</h1>
-<p>Discover the latest fashion collection.</p>
-<button class="action" onclick="goTo('products')">
-Shop Now
-</button>
+<section class="hero" id="home">
+<h2>Welcome to MUSAB STORE</h2>
+<p>Discover Your Favourite Fashion</p>
 </section>
 
-<section id="services">
-<h1>Our Services</h1>
-<p>Quality Products</p>
-<p>Fast Delivery</p>
-<p>Easy Online Shopping</p>
-</section>
-
-<section id="products">
-<h1>Our Products</h1>
-
-<div class="products">
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-shirt">
-<h3>Drop Shoulder T-Shirt</h3>
-<p class="price">৳650</p>
-<button class="action"
-onclick="addToCart('Drop Shoulder T-Shirt',650)">
-Add to Cart
-</button>
+<div class="container">
+<h2 id="products">Our Products</h2>
+<div class="products" id="productList">
+<p>Loading products...</p>
 </div>
 
-<div class="product">
-<img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="Jeans">
-<h3>Stylish Jeans</h3>
-<p class="price">৳1200</p>
-<button class="action"
-onclick="addToCart('Stylish Jeans',1200)">
-Add to Cart
-</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500" alt="Fashion">
-<h3>Fashion Outfit</h3>
-<p class="price">৳1500</p>
-<button class="action"
-onclick="addToCart('Fashion Outfit',1500)">
-Add to Cart
-</button>
-</div>
-
-</div>
+<section class="panel" id="cart">
+<h2>Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h3 id="total">Total: ৳0</h3>
+<input id="customerName" placeholder="Your Name">
+<input id="customerPhone" placeholder="Your Phone Number">
+<button onclick="orderWhatsApp()">Order on WhatsApp</button>
 </section>
 
-<section id="about">
-<h1>About MUSAB STORE</h1>
-<p>
-Welcome to MUSAB STORE. Your destination for
-trendy and affordable fashion.
-</p>
-</section>
+<section class="panel" id="admin">
+<h2>Admin Panel</h2>
 
-<section id="cart">
-<h1>Shopping Cart 🛒</h1>
-
-<div id="cartItems">
-Your cart is empty.
+<div id="loginBox">
+<p>Admin Login</p>
+<input type="email" id="adminEmail" placeholder="Admin Email">
+<input type="password" id="adminPassword" placeholder="Admin Password">
+<button id="loginBtn">Login</button>
+<p id="loginMessage"></p>
 </div>
 
-<h3>Total: ৳<span id="total">0</span></h3>
-
-<button class="action" onclick="clearCart()">
-Clear Cart
-</button>
-
-<h2>Customer Details</h2>
-
-<input id="customerName"
-placeholder="Enter Your Name">
-
-<br>
-
-<input id="customerPhone"
-type="tel"
-placeholder="Enter Your Phone Number">
-
-<br>
-
-<button class="action" onclick="orderWhatsApp()">
-Order on WhatsApp
-</button>
+<div id="dashboard" class="hidden">
+<h3>Welcome Admin!</h3>
+<button id="logoutBtn">Logout</button>
+<hr>
+<h3>Add / Edit Product</h3>
+<input id="productName" placeholder="Product Name">
+<input id="productPrice" type="number" placeholder="Product Price">
+<input id="productImage" placeholder="Image URL">
+<textarea id="productDescription" placeholder="Product Description"></textarea>
+<button id="saveProductBtn">Save Product</button>
+<button id="cancelEditBtn" class="hidden">Cancel Edit</button>
+<p id="adminMessage"></p>
+<h3>Manage Products</h3>
+<div id="adminProducts"></div>
+</div>
 </section>
-
-<section id="contact">
-<h1>Contact Us</h1>
-<p>
-WhatsApp:
-<span id="contactPhone">01322685210</span>
-</p>
-</section>
+</div>
 
 <footer>
 <p>© 2026 MUSAB STORE. All Rights Reserved.</p>
 </footer>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+ getFirestore, collection, addDoc, getDocs, updateDoc,
+ deleteDoc, doc, query, orderBy
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-// MUSAB STORE WhatsApp Number
-const SHOP_WHATSAPP = "8801322685210";
+const firebaseConfig = {
+ apiKey: "AIzaSyCFDtEnHZaOWuMKb-6FuhRwM7qIIvBhVX4",
+ authDomain: "musab-store.firebaseapp.com",
+ projectId: "musab-store",
+ storageBucket: "musab-store.firebasestorage.app",
+ messagingSenderId: "68432355144",
+ appId: "1:68432355144:web:c1356b3c9bf17da198dd7d",
+ measurementId: "G-YWW1Z6YFS8"
+};
 
+const ADMIN_UID = "tGeWKyzKpjdFTVK19wRGeQRHMud2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let products = [];
 let cart = [];
+let editingId = null;
+let isAdmin = false;
 
-function goTo(id){
-  const section = document.getElementById(id);
+const productList = document.getElementById("productList");
+const adminProducts = document.getElementById("adminProducts");
 
-  if(section){
-    const position =
-      section.getBoundingClientRect().top +
-      window.pageYOffset - 60;
-
-    window.scrollTo({
-      top:position,
-      behavior:"smooth"
-    });
-  }
+async function loadProducts(){
+ productList.innerHTML = "<p>Loading products...</p>";
+ try{
+  const snap = await getDocs(collection(db,"products"));
+  products = snap.docs.map(d=>({id:d.id,...d.data()}));
+  showProducts();
+  if(isAdmin) showAdminProducts();
+ }catch(error){
+  productList.innerHTML = "<p>Products load failed. Please refresh.</p>";
+  console.error(error);
+ }
 }
 
-function addToCart(name,price){
-  cart.push({
-    name:name,
-    price:price
+function showProducts(){
+ if(products.length===0){
+  productList.innerHTML="<p>No products available yet.</p>";
+  return;
+ }
+ productList.innerHTML="";
+ products.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const img=document.createElement("img");
+  img.src=p.image || "https://placehold.co/400x300?text=MUSAB+STORE";
+  img.alt=p.name || "Product";
+  img.onerror=()=>{img.src="https://placehold.co/400x300?text=No+Image"};
+
+  const name=document.createElement("h3");
+  name.textContent=p.name || "Product";
+
+  const desc=document.createElement("p");
+  desc.textContent=p.description || "";
+
+  const price=document.createElement("p");
+  price.className="price";
+  price.textContent="৳"+(p.price || 0);
+
+  const btn=document.createElement("button");
+  btn.textContent="Add to Cart";
+  btn.onclick=()=>addToCart(p.id);
+
+  card.append(img,name,desc,price,btn);
+  productList.appendChild(card);
+ });
+}
+
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ cart.push(p);
+ showCart();
+ alert("Added to cart!");
+}
+
+function showCart(){
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+ let total=0;
+ if(cart.length===0){
+  box.textContent="Your cart is empty.";
+ }else{
+  cart.forEach((p,i)=>{
+   total+=Number(p.price)||0;
+   const line=document.createElement("p");
+   line.textContent=p.name+" - ৳"+p.price+" ";
+   const remove=document.createElement("button");
+   remove.textContent="Remove";
+   remove.onclick=()=>{cart.splice(i,1);showCart()};
+   line.appendChild(remove);
+   box.appendChild(line);
   });
-
-  updateCart();
-  alert(name+" added to cart!");
+ }
+ document.getElementById("total").textContent="Total: ৳"+total;
 }
 
-function updateCart(){
+window.orderWhatsApp=function(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ if(!name||!phone){alert("Please enter your name and phone number.");return}
+ if(cart.length===0){alert("Your cart is empty.");return}
+ let total=0;
+ let message="MUSAB STORE ORDER%0A";
+ message+="Name: "+encodeURIComponent(name)+"%0A";
+ message+="Phone: "+encodeURIComponent(phone)+"%0A";
+ message+="Products:%0A";
+ cart.forEach(p=>{
+  total+=Number(p.price)||0;
+  message+=encodeURIComponent(p.name+" - Tk "+p.price)+"%0A";
+ });
+ message+="Total: Tk "+total;
+ window.open("https://wa.me/8801322685210?text="+message,"_blank");
+};
 
-  let items = document.getElementById("cartItems");
-  let total = 0;
-
-  items.innerHTML = "";
-
-  cart.forEach(function(item,index){
-
-    total += item.price;
-
-    let div = document.createElement("div");
-    div.className = "cart-item";
-
-    let name = document.createElement("span");
-    name.textContent =
-      item.name+" - ৳"+item.price;
-
-    let remove = document.createElement("button");
-    remove.className = "action";
-    remove.textContent = "Remove";
-
-    remove.onclick = function(){
-      cart.splice(index,1);
-      updateCart();
-    };
-
-    div.appendChild(name);
-    div.appendChild(remove);
-
-    items.appendChild(div);
-  });
-
-  if(cart.length === 0){
-    items.textContent = "Your cart is empty.";
+document.getElementById("loginBtn").addEventListener("click",async()=>{
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const msg=document.getElementById("loginMessage");
+ if(!email||!password){msg.textContent="Enter email and password.";return}
+ msg.textContent="Logging in...";
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(result.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   msg.textContent="You are not authorized as admin.";
   }
+ }catch(error){
+  msg.textContent="Login failed: "+error.message;
+ }
+});
 
-  document.getElementById("total").textContent = total;
+onAuthStateChanged(auth,user=>{
+ isAdmin=!!user&&user.uid===ADMIN_UID;
+ document.getElementById("loginBox").classList.toggle("hidden",isAdmin);
+ document.getElementById("dashboard").classList.toggle("hidden",!isAdmin);
+ if(isAdmin)showAdminProducts();
+});
 
-  document.getElementById("cartCount").textContent =
-    cart.length;
-}
+document.getElementById("logoutBtn").addEventListener("click",()=>signOut(auth));
 
-function clearCart(){
-  cart = [];
-  updateCart();
-}
+document.getElementById("saveProductBtn").addEventListener("click",async()=>{
+ if(!isAdmin){alert("Admin login required.");return}
+ const name=document.getElementById("productName").value.trim();
+ const price=Number(document.getElementById("productPrice").value);
+ const image=document.getElementById("productImage").value.trim();
+ const description=document.getElementById("productDescription").value.trim();
+ const msg=document.getElementById("adminMessage");
 
-function orderWhatsApp(){
-
-  if(cart.length === 0){
-    alert("Please add a product first!");
-    return;
+ if(!name||!price||price<0){msg.textContent="Enter product name and valid price.";return}
+ msg.textContent="Saving...";
+ try{
+  const data={name,price,image,description};
+  if(editingId){
+   await updateDoc(doc(db,"products",editingId),data);
+   msg.textContent="Product updated!";
+  }else{
+   await addDoc(collection(db,"products"),data);
+   msg.textContent="Product added!";
   }
+  clearForm();
+  await loadProducts();
+ }catch(error){
+  msg.textContent="Error: "+error.message;
+ }
+});
 
-  let name =
-    document.getElementById("customerName").value.trim();
-
-  let phone =
-    document.getElementById("customerPhone").value.trim();
-
-  if(!name || !phone){
-    alert("Please enter your name and phone number!");
-    return;
-  }
-
-  let total = 0;
-
-  let message = "MUSAB STORE ORDER\n";
-
-  message += "Customer: "+name+"\n";
-  message += "Phone: "+phone+"\n\n";
-  message += "Products:\n";
-
-  cart.forEach(function(item){
-
-    message += item.name+
-      " - ৳"+item.price+"\n";
-
-    total += item.price;
-  });
-
-  message += "\nTotal: ৳"+total;
-  message += "\n\nPlease confirm my order.";
-
-  const whatsappURL =
-    "https://wa.me/"+SHOP_WHATSAPP+
-    "?text="+encodeURIComponent(message);
-
-  window.open(whatsappURL,"_blank");
+function clearForm(){
+ editingId=null;
+ document.getElementById("productName").value="";
+ document.getElementById("productPrice").value="";
+ document.getElementById("productImage").value="";
+ document.getElementById("productDescription").value="";
+ document.getElementById("saveProductBtn").textContent="Save Product";
+ document.getElementById("cancelEditBtn").classList.add("hidden");
 }
 
-updateCart();
+document.getElementById("cancelEditBtn").addEventListener("click",clearForm);
 
+function showAdminProducts(){
+ adminProducts.innerHTML="";
+ products.forEach(p=>{
+  const item=document.createElement("div");
+  item.className="panel";
+  const title=document.createElement("strong");
+  title.textContent=p.name+" - ৳"+p.price;
+  const edit=document.createElement("button");
+  edit.textContent="Edit";
+  edit.onclick=()=>{
+   editingId=p.id;
+   document.getElementById("productName").value=p.name||"";
+   document.getElementById("productPrice").value=p.price||"";
+   document.getElementById("productImage").value=p.image||"";
+   document.getElementById("productDescription").value=p.description||"";
+   document.getElementById("saveProductBtn").textContent="Update Product";
+   document.getElementById("cancelEditBtn").classList.remove("hidden");
+   document.getElementById("admin").scrollIntoView();
+  };
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.onclick=async()=>{
+   if(!confirm("Delete this product?"))return;
+   try{
+    await deleteDoc(doc(db,"products",p.id));
+    await loadProducts();
+   }catch(error){alert("Delete failed: "+error.message)}
+  };
+  item.append(title,document.createElement("br"),edit,del);
+  adminProducts.appendChild(item);
+ });
+}
+
+loadProducts();
 </script>
-
 </body>
 </html>
